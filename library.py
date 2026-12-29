@@ -1,4 +1,4 @@
-# 1. Book Class: Stores details of a single book
+# Book Class
 class Book:
     def __init__(self, book_id, title, author):
         self.book_id = book_id
@@ -7,7 +7,7 @@ class Book:
         self.is_borrowed = False
 
 
-# 2. Member Class: Stores details of a library user
+# Member Class
 class Member:
     def __init__(self, member_id, name):
         self.member_id = member_id
@@ -15,7 +15,7 @@ class Member:
         self.borrowed_books = []
 
 
-# 3. Library Class: Manages all books and members
+#Library Class
 class Library:
     def __init__(self):
         self.books = []
@@ -77,9 +77,9 @@ class Library:
 my_library = Library()
 
 # Pre-load a few AI books and a sample member so you can test right away
-my_library.add_book(Book("B1", "Deep Learning with Python", "François Chollet"))
-my_library.add_book(Book("B2", "Hands-On Machine Learning", "Aurélien Géron"))
-my_library.register_member(Member("M1", "Aarav"))
+my_library.add_book(Book("B1", "Artificial Intelligence ", "Russel"))
+my_library.add_book(Book("B2", " Machine Learning", "Aurélien Géron"))
+my_library.register_member(Member("M1", "Sai"))
 
 while True:
     print("\n===== Library Menu =====")
