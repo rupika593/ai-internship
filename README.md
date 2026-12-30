@@ -1,35 +1,42 @@
-# ai-internship
+# Library Management System
+
+
 ## UML Class Diagram
 
 ```mermaid
 classDiagram
-    class Library {
-        +list books
-        +list members
-        +__init__()
-        +add_book(book)
-        +register_member(member)
-        +show_available_books()
-        +borrow_book(member_id, book_id)
-        +return_book(member_id, book_id)
-    }
-
-    class Book {
-        +str book_id
-        +str title
-        +str author
-        +bool is_borrowed
-        +__init__(book_id, title, author)
+    class Person {
+        +str name
+        +str email
     }
 
     class Member {
         +str member_id
-        +str name
-        +list borrowed_books
-        +__init__(member_id, name)
+        -list~Book~ _borrowed_books
+        +borrow_book(book: Book) None
+        +return_book(book: Book) None
+        +get_borrowed_titles() list~str~
     }
 
-    Library "1" --> "0..*" Book : manages
-    Library "1" --> "0..*" Member : registers
-    Member "0..1" --> "0..*" Book : borrows
+    class Book {
+        <<dataclass>>
+        +str title
+        +str author
+        +str isbn
+        +bool is_available
+    }
+
+    class Library {
+        +str name
+        -dict~str, Book~ _books
+        -dict~str, Member~ _members
+        +add_book(book: Book) None
+        +register_member(member: Member) None
+        +lend_book(isbn: str, member_id: str) None
+    }
+
+    Person <|-- Member : inherits
+    Library o-- Book : manages
+    Library o-- Member : manages
+    Member --> Book : borrows
 ```
