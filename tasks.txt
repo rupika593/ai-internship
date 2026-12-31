@@ -1,3 +1,3 @@
-study
+Status: Practicing Git merge conflict resolution (Branch B)
 eat
 drink
