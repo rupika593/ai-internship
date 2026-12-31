@@ -1,3 +1,2 @@
+Status: Practicing Git merge conflict resolution (Branch B)
 Status: Completed Linux commands cheat sheet (Branch A)
-eat
-drink
